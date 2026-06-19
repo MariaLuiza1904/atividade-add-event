@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Atividade 6 - Fundo Colorido</title>
+  <style>
+    #retangulo {
+      width: 200px;
+      height: 120px;
+      background-color: gray;
+      margin-top: 20px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Atividade 6 – Fundo Colorido</h2>
+
+  <button id="btnAtivar">Ativar Cor</button>
+  <button id="btnDesativar">Desativar Cor</button>
+
+  <div id="retangulo"></div>
+
+  <script>
+    const btnAtivar = document.getElementById("btnAtivar");
+    const btnDesativar = document.getElementById("btnDesativar");
+    const retangulo = document.getElementById("retangulo");
+
+    // Função do evento
+    function mudarCor() {
+      retangulo.style.backgroundColor = "blue";
+    }
+
+    // Ativar evento
+    btnAtivar.addEventListener("click", function() {
+      retangulo.addEventListener("click", mudarCor);
+    });
+
+    // Desativar evento
+    btnDesativar.addEventListener("click", function() {
+      retangulo.removeEventListener("click", mudarCor);
+    });
+  </script>
+
+</body>
+</html>

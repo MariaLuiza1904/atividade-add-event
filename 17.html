@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Atividade 17 - Números Pares</title>
+</head>
+<body>
+
+  <h2>Atividade 17 – Clique Apenas em Números Pares</h2>
+
+  <button id="btnAtivar">Ativar Evento</button>
+  <button id="btnDesativar">Desativar Evento</button>
+
+  <br><br>
+
+  <button id="btnGerar">Gerar Número</button>
+
+  <p id="numero"></p>
+  <p id="resultado"></p>
+
+  <script>
+    const btnAtivar = document.getElementById("btnAtivar");
+    const btnDesativar = document.getElementById("btnDesativar");
+    const btnGerar = document.getElementById("btnGerar");
+    const numeroTexto = document.getElementById("numero");
+    const resultado = document.getElementById("resultado");
+
+    // Função do evento
+    function gerarNumero() {
+      const numero = Math.floor(Math.random() * 20) + 1;
+
+      numeroTexto.textContent = "Número: " + numero;
+
+      if (numero % 2 === 0) {
+        resultado.textContent = "Número Aceito";
+      } else {
+        resultado.textContent = "Número Ignorado";
+      }
+    }
+
+    // Ativar evento
+    btnAtivar.addEventListener("click", function() {
+      btnGerar.addEventListener("click", gerarNumero);
+    });
+
+    // Desativar evento
+    btnDesativar.addEventListener("click", function() {
+      btnGerar.removeEventListener("click", gerarNumero);
+    });
+  </script>
+
+</body>
+</html>

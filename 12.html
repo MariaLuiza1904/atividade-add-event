@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Atividade 12 - Lista de Cliques</title>
+</head>
+<body>
+
+  <h2>Atividade 12 – Lista de Cliques</h2>
+
+  <button id="btnAtivar">Ativar Registro</button>
+  <button id="btnDesativar">Desativar Registro</button>
+
+  <br><br>
+
+  <button id="btnPrincipal">Clique aqui</button>
+
+  <ul id="lista"></ul>
+
+  <script>
+    const btnAtivar = document.getElementById("btnAtivar");
+    const btnDesativar = document.getElementById("btnDesativar");
+    const btnPrincipal = document.getElementById("btnPrincipal");
+    const lista = document.getElementById("lista");
+
+    // Função do evento
+    function registrarClique() {
+      const item = document.createElement("li");
+      item.textContent = "Clique";
+      lista.appendChild(item);
+    }
+
+    // Ativar evento
+    btnAtivar.addEventListener("click", function() {
+      btnPrincipal.addEventListener("click", registrarClique);
+    });
+
+    // Desativar evento
+    btnDesativar.addEventListener("click", function() {
+      btnPrincipal.removeEventListener("click", registrarClique);
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Atividade 2 - Botão Inteligente</title>
+  <style>
+    #quadrado {
+      width: 150px;
+      height: 150px;
+      background-color: gray;
+      margin-top: 20px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Atividade 2 – Botão Inteligente</h2>
+
+  <button id="btnIniciar">Iniciar Clique</button>
+  <button id="btnParar">Parar Clique</button>
+
+  <div id="quadrado"></div>
+
+  <script>
+    const btnIniciar = document.getElementById("btnIniciar");
+    const btnParar = document.getElementById("btnParar");
+    const quadrado = document.getElementById("quadrado");
+
+    // Função do evento
+    function mudarCor() {
+      quadrado.style.backgroundColor = "green";
+    }
+
+    // Ativar evento
+    btnIniciar.addEventListener("click", function() {
+      quadrado.addEventListener("click", mudarCor);
+    });
+
+    // Remover evento
+    btnParar.addEventListener("click", function() {
+      quadrado.removeEventListener("click", mudarCor);
+    });
+  </script>
+
+</body>
+</html>

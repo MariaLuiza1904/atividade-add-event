@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Atividade 3 - Contador Simples</title>
+</head>
+<body>
+
+  <h2>Atividade 3 – Contador Simples</h2>
+
+  <button id="btnAtivar">Ativar Contador</button>
+  <button id="btnDesativar">Desativar Contador</button>
+
+  <br><br>
+
+  <button id="btnPrincipal">Clique aqui</button>
+
+  <p>Contador: <span id="contador">0</span></p>
+
+  <script>
+    const btnAtivar = document.getElementById("btnAtivar");
+    const btnDesativar = document.getElementById("btnDesativar");
+    const btnPrincipal = document.getElementById("btnPrincipal");
+    const contadorTexto = document.getElementById("contador");
+
+    let contador = 0;
+
+    // Função do evento
+    function contar() {
+      contador++;
+      contadorTexto.textContent = contador;
+    }
+
+    // Ativar evento
+    btnAtivar.addEventListener("click", function() {
+      btnPrincipal.addEventListener("click", contar);
+    });
+
+    // Desativar evento
+    btnDesativar.addEventListener("click", function() {
+      btnPrincipal.removeEventListener("click", contar);
+    });
+  </script>
+
+</body>
+</html>

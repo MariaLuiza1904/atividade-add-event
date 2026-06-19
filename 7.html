@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Atividade 7 - Exibir Alerta</title>
+  <style>
+    img {
+      width: 200px;
+      margin-top: 20px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Atividade 7 – Exibir Alerta</h2>
+
+  <button id="btnLigar">Ligar Alerta</button>
+  <button id="btnDesligar">Desligar Alerta</button>
+
+  <br>
+
+  <img id="imagem" src="https://www.treslagoas.ms.gov.br/wp-content/uploads/2024/12/Alerta.png" alt="Imagem">
+
+  <script>
+    const btnLigar = document.getElementById("btnLigar");
+    const btnDesligar = document.getElementById("btnDesligar");
+    const imagem = document.getElementById("imagem");
+
+    // Função do evento
+    function mostrarAlerta() {
+      alert("Você clicou na imagem!");
+    }
+
+    // Ativar evento
+    btnLigar.addEventListener("click", function() {
+      imagem.addEventListener("click", mostrarAlerta);
+    });
+
+    // Desativar evento
+    btnDesligar.addEventListener("click", function() {
+      imagem.removeEventListener("click", mostrarAlerta);
+    });
+  </script>
+
+</body>
+</html>

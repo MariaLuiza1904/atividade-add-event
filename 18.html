@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Atividade 18 - Sistema de Vidas</title>
+</head>
+<body>
+
+  <h2>Atividade 18 – Sistema de Vidas</h2>
+
+  <button id="btnAtivar">Ativar Jogo</button>
+  <button id="btnDesativar">Desativar Jogo</button>
+
+  <br><br>
+
+  <button id="btnPerderVida">Perder Vida</button>
+
+  <p>Vidas: <span id="vidas">5</span></p>
+  <p id="mensagem"></p>
+
+  <script>
+    const btnAtivar = document.getElementById("btnAtivar");
+    const btnDesativar = document.getElementById("btnDesativar");
+    const btnPerderVida = document.getElementById("btnPerderVida");
+    const vidasTexto = document.getElementById("vidas");
+    const mensagem = document.getElementById("mensagem");
+
+    let vidas = 5;
+
+    // Função do evento
+    function perderVida() {
+      if (vidas > 0) {
+        vidas--;
+        vidasTexto.textContent = vidas;
+      }
+
+      if (vidas === 0) {
+        mensagem.textContent = "Game Over";
+        btnPerderVida.removeEventListener("click", perderVida);
+      }
+    }
+
+    // Ativar evento
+    btnAtivar.addEventListener("click", function() {
+      btnPerderVida.addEventListener("click", perderVida);
+    });
+
+    // Desativar manual
+    btnDesativar.addEventListener("click", function() {
+      btnPerderVida.removeEventListener("click", perderVida);
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Atividade 1 - Eventos</title>
+</head>
+<body>
+
+  <h2>Atividade 1 – Ativar Mensagem</h2>
+
+  <button id="btnAtivar">Ativar</button>
+  <button id="btnDesativar">Desativar</button>
+
+  <p id="paragrafo" style="margin-top:20px; cursor:pointer;">
+    Clique aqui (se estiver ativado)
+  </p>
+
+  <script>
+    // Selecionando elementos
+    const btnAtivar = document.getElementById("btnAtivar");
+    const btnDesativar = document.getElementById("btnDesativar");
+    const paragrafo = document.getElementById("paragrafo");
+
+    // Função do evento (IMPORTANTE: precisa estar separada)
+    function mensagem() {
+      alert("Você clicou no parágrafo!");
+    }
+
+    // Ativar evento
+    btnAtivar.addEventListener("click", function() {
+      paragrafo.addEventListener("click", mensagem);
+    });
+
+    // Desativar evento
+    btnDesativar.addEventListener("click", function() {
+      paragrafo.removeEventListener("click", mensagem);
+    });
+  </script>
+
+</body>
+</html>

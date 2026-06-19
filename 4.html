@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Atividade 4 - Mostrar Coordenadas</title>
+</head>
+<body>
+
+  <h2>Atividade 4 – Mostrar Coordenadas</h2>
+
+  <button id="btnAtivar">Ativar Mouse</button>
+  <button id="btnDesativar">Desativar Mouse</button>
+
+  <p id="coordenadas">X: 0 | Y: 0</p>
+
+  <script>
+    const btnAtivar = document.getElementById("btnAtivar");
+    const btnDesativar = document.getElementById("btnDesativar");
+    const coordenadas = document.getElementById("coordenadas");
+
+    // Função do evento
+    function mostrarPosicao(event) {
+      const x = event.clientX;
+      const y = event.clientY;
+      coordenadas.textContent = "X: " + x + " | Y: " + y;
+    }
+
+    // Ativar evento (movimento do mouse na página)
+    btnAtivar.addEventListener("click", function() {
+      document.addEventListener("mousemove", mostrarPosicao);
+    });
+
+    // Desativar evento
+    btnDesativar.addEventListener("click", function() {
+      document.removeEventListener("mousemove", mostrarPosicao);
+    });
+  </script>
+
+</body>
+</html>

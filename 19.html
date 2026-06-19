@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Atividade 19 - Contagem Regressiva</title>
+</head>
+<body>
+
+  <h2>Atividade 19 – Contagem Regressiva</h2>
+
+  <button id="btnAtivar">Ativar Evento</button>
+  <button id="btnDesativar">Desativar Evento</button>
+
+  <br><br>
+
+  <button id="btnContar">Diminuir</button>
+
+  <p>Valor: <span id="valor">20</span></p>
+  <p id="mensagem"></p>
+
+  <script>
+    const btnAtivar = document.getElementById("btnAtivar");
+    const btnDesativar = document.getElementById("btnDesativar");
+    const btnContar = document.getElementById("btnContar");
+    const valorTexto = document.getElementById("valor");
+    const mensagem = document.getElementById("mensagem");
+
+    let valor = 20;
+
+    // Função do evento
+    function diminuir() {
+      if (valor > 0) {
+        valor--;
+        valorTexto.textContent = valor;
+      }
+
+      if (valor === 0) {
+        mensagem.textContent = "Fim da Contagem";
+        btnContar.removeEventListener("click", diminuir);
+      }
+    }
+
+    // Ativar evento
+    btnAtivar.addEventListener("click", function() {
+      btnContar.addEventListener("click", diminuir);
+    });
+
+    // Desativar manual
+    btnDesativar.addEventListener("click", function() {
+      btnContar.removeEventListener("click", diminuir);
+    });
+  </script>
+
+</body>
+</html>

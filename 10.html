@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Atividade 10 - Contador de Teclas</title>
+</head>
+<body>
+
+  <h2>Atividade 10 – Contador de Teclas</h2>
+
+  <button id="btnAtivar">Ativar Teclado</button>
+  <button id="btnDesativar">Desativar Teclado</button>
+
+  <p>Teclas pressionadas: <span id="contador">0</span></p>
+
+  <script>
+    const btnAtivar = document.getElementById("btnAtivar");
+    const btnDesativar = document.getElementById("btnDesativar");
+    const contadorTexto = document.getElementById("contador");
+
+    let contador = 0;
+
+    // Função do evento
+    function contarTecla() {
+      contador++;
+      contadorTexto.textContent = contador;
+    }
+
+    // Ativar evento (teclado)
+    btnAtivar.addEventListener("click", function() {
+      document.addEventListener("keydown", contarTecla);
+    });
+
+    // Desativar evento
+    btnDesativar.addEventListener("click", function() {
+      document.removeEventListener("keydown", contarTecla);
+    });
+  </script>
+
+</body>
+</html>

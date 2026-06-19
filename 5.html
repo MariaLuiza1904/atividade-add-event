@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Atividade 5 - Alterar Texto</title>
+</head>
+<body>
+
+  <h2>Atividade 5 – Alterar Texto</h2>
+
+  <button id="btnAtivar">Ativar Evento</button>
+  <button id="btnRemover">Remover Evento</button>
+
+  <p id="texto" style="margin-top:20px; cursor:pointer;">
+    Clique neste texto (quando ativado)
+  </p>
+
+  <script>
+    const btnAtivar = document.getElementById("btnAtivar");
+    const btnRemover = document.getElementById("btnRemover");
+    const texto = document.getElementById("texto");
+
+    // Função do evento
+    function alterarTexto() {
+      texto.textContent = "O texto foi alterado!";
+    }
+
+    // Ativar evento
+    btnAtivar.addEventListener("click", function() {
+      texto.addEventListener("click", alterarTexto);
+    });
+
+    // Remover evento
+    btnRemover.addEventListener("click", function() {
+      texto.removeEventListener("click", alterarTexto);
+    });
+  </script>
+
+</body>
+</html>

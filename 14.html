@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Atividade 14 - Mover Personagem</title>
+  <style>
+    #personagem {
+      width: 80px;
+      height: 80px;
+      background-color: orange;
+      position: absolute;
+      top: 100px;
+      left: 100px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Atividade 14 – Mover Personagem</h2>
+
+  <button id="btnAtivar">Ativar Evento</button>
+  <button id="btnRemover">Remover Evento</button>
+
+  <div id="personagem"></div>
+
+  <script>
+    const btnAtivar = document.getElementById("btnAtivar");
+    const btnRemover = document.getElementById("btnRemover");
+    const personagem = document.getElementById("personagem");
+
+    let posX = 100;
+    let posY = 100;
+    const passo = 10;
+
+    // Função do evento
+    function mover(event) {
+      switch(event.key) {
+        case "ArrowUp":
+          posY -= passo;
+          break;
+        case "ArrowDown":
+          posY += passo;
+          break;
+        case "ArrowLeft":
+          posX -= passo;
+          break;
+        case "ArrowRight":
+          posX += passo;
+          break;
+      }
+
+      personagem.style.top = posY + "px";
+      personagem.style.left = posX + "px";
+    }
+
+    // Ativar evento (teclado)
+    btnAtivar.addEventListener("click", function() {
+      document.addEventListener("keydown", mover);
+    });
+
+    // Remover evento
+    btnRemover.addEventListener("click", function() {
+      document.removeEventListener("keydown", mover);
+    });
+  </script>
+
+</body>
+</html>

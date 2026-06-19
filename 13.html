@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Atividade 13 - Caixa de Texto</title>
+</head>
+<body>
+
+  <h2>Atividade 13 – Caixa de Texto</h2>
+
+  <button id="btnAtivar">Ativar Evento</button>
+  <button id="btnRemover">Remover Evento</button>
+
+  <br><br>
+
+  <input type="text" id="campoTexto" placeholder="Digite algo...">
+
+  <p>Visualização: <span id="visualizacao"></span></p>
+
+  <script>
+    const btnAtivar = document.getElementById("btnAtivar");
+    const btnRemover = document.getElementById("btnRemover");
+    const campoTexto = document.getElementById("campoTexto");
+    const visualizacao = document.getElementById("visualizacao");
+
+    // Função do evento
+    function mostrarTexto() {
+      visualizacao.textContent = campoTexto.value;
+    }
+
+    // Ativar evento (teclado no input)
+    btnAtivar.addEventListener("click", function() {
+      campoTexto.addEventListener("keyup", mostrarTexto);
+    });
+
+    // Remover evento
+    btnRemover.addEventListener("click", function() {
+      campoTexto.removeEventListener("keyup", mostrarTexto);
+    });
+  </script>
+
+</body>
+</html>

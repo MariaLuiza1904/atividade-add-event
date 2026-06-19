@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Atividade 11 - Mudar Cor do Título</title>
+</head>
+<body>
+
+  <h2 id="titulo" style="cursor:pointer;">
+    Clique neste título
+  </h2>
+
+  <button id="btnAtivar">Ativar Evento</button>
+  <button id="btnRemover">Remover Evento</button>
+
+  <script>
+    const titulo = document.getElementById("titulo");
+    const btnAtivar = document.getElementById("btnAtivar");
+    const btnRemover = document.getElementById("btnRemover");
+
+    // Função do evento
+    function mudarCor() {
+      titulo.style.color = "red";
+    }
+
+    // Ativar evento
+    btnAtivar.addEventListener("click", function() {
+      titulo.addEventListener("click", mudarCor);
+    });
+
+    // Remover evento
+    btnRemover.addEventListener("click", function() {
+      titulo.removeEventListener("click", mudarCor);
+    });
+  </script>
+
+</body>
+</html>

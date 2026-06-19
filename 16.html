@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Atividade 16 - Limite de Cliques</title>
+</head>
+<body>
+
+  <h2>Atividade 16 – Limite de Cliques</h2>
+
+  <button id="btnAtivar">Ativar Evento</button>
+  <button id="btnDesativar">Desativar Evento</button>
+
+  <br><br>
+
+  <button id="btnPrincipal">Clique aqui</button>
+
+  <p>Contador: <span id="contador">0</span></p>
+  <p id="mensagem"></p>
+
+  <script>
+    const btnAtivar = document.getElementById("btnAtivar");
+    const btnDesativar = document.getElementById("btnDesativar");
+    const btnPrincipal = document.getElementById("btnPrincipal");
+    const contadorTexto = document.getElementById("contador");
+    const mensagem = document.getElementById("mensagem");
+
+    let contador = 0;
+
+    // Função do evento
+    function contarCliques() {
+      if (contador < 10) {
+        contador++;
+        contadorTexto.textContent = contador;
+      } else {
+        mensagem.textContent = "Limite atingido.";
+        btnPrincipal.removeEventListener("click", contarCliques);
+      }
+    }
+
+    // Ativar evento
+    btnAtivar.addEventListener("click", function() {
+      btnPrincipal.addEventListener("click", contarCliques);
+    });
+
+    // Desativar evento manual
+    btnDesativar.addEventListener("click", function() {
+      btnPrincipal.removeEventListener("click", contarCliques);
+    });
+  </script>
+
+</body>
+</html>

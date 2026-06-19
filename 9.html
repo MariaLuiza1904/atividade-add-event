@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Atividade 9 - Trocar Emoji</title>
+  <style>
+    #emoji {
+      font-size: 80px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Atividade 9 – Trocar Emoji</h2>
+
+  <button id="btnAtivar">Ativar Evento</button>
+  <button id="btnRemover">Remover Evento</button>
+
+  <div id="emoji"></div>
+
+  <script>
+    const btnAtivar = document.getElementById("btnAtivar");
+    const btnRemover = document.getElementById("btnRemover");
+    const emoji = document.getElementById("emoji");
+
+    let alternar = false;
+
+    // Função do evento
+    function trocarEmoji() {
+      if (alternar) {
+        emoji.textContent = "";
+      } else {
+        emoji.textContent = "";
+      }
+      alternar = !alternar;
+    }
+
+    // Ativar evento
+    btnAtivar.addEventListener("click", function() {
+      emoji.addEventListener("click", trocarEmoji);
+    });
+
+    // Remover evento
+    btnRemover.addEventListener("click", function() {
+      emoji.removeEventListener("click", trocarEmoji);
+    });
+  </script>
+
+</body>
+</html>
